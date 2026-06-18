@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kids English Trainer - Pre A1 Starters</title>
+  <style>
+    :root {
+      --bg1: #fff7ad;
+      --bg2: #b8f7ff;
+      --card: rgba(255,255,255,0.92);
+      --ink: #25324b;
+      --muted: #667085;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --green: #22c55e;
+      --red: #ef4444;
+      --orange: #f97316;
+      --shadow: 0 14px 40px rgba(25, 40, 80, .16);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, #ffd6e7 0, transparent 30%),
+        radial-gradient(circle at bottom right, #c7f9cc 0, transparent 35%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+    }
+
+    .wrap {
+      width: min(1050px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 22px 0 40px;
+    }
+
+    .home-screen {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .home-card {
+      width: min(980px, 100%);
+      background: var(--card);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      padding: clamp(22px, 4vw, 42px);
+      text-align: center;
+    }
+
+    .home-logo {
+      margin: 0 auto 12px;
+      width: 76px;
+      height: 76px;
+      font-size: 42px;
+    }
+
+    .home-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .home-mode-card {
+      min-height: 190px;
+      border: 4px solid transparent;
+      border-radius: 28px;
+      background: white;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 22px;
+      text-align: left;
+      box-shadow: 0 10px 26px rgba(25,40,80,.13);
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+
+    .home-mode-card:hover,
+    .home-mode-card.active {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+      background: #eef6ff;
+    }
+
+    .home-mode-card strong {
+      display: block;
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .home-mode-card span {
+      color: var(--muted);
+      font-weight: 850;
+      line-height: 1.35;
+    }
+
+    .game-screen { display: none; }
+    body.playing { overflow: hidden; }
+    body.playing .home-screen { display: none; }
+    body.playing .game-screen {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 0;
+    }
+
+    header {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .title {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      border-radius: 22px;
+      background: white;
+      box-shadow: var(--shadow);
+      font-size: 34px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 44px);
+      line-height: 1.02;
+      margin: 0;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill {
+      border: 0;
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-weight: 900;
+      box-shadow: 0 8px 22px rgba(25,40,80,.11);
+    }
+
+    .toolbar, .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    button, select {
+      font: inherit;
+    }
+
+    .mode-btn, .small-btn, .answer-btn, .picture-btn {
+      border: 0;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+      user-select: none;
+    }
+
+    .mode-btn:hover, .small-btn:hover, .answer-btn:hover, .picture-btn:hover { transform: translateY(-2px); }
+    .mode-btn:active, .small-btn:active, .answer-btn:active, .picture-btn:active { transform: scale(.98); }
+
+    .mode-btn {
+      flex: 1 1 230px;
+      min-height: 68px;
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: 0 9px 24px rgba(25,40,80,.12);
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 950;
+      color: var(--ink);
+      border: 4px solid transparent;
+    }
+
+    .mode-btn span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .mode-btn.active {
+      border-color: var(--blue);
+      background: #eef6ff;
+    }
+
+    .filters {
+      align-items: center;
+      background: rgba(255,255,255,.55);
+      border-radius: 22px;
+      padding: 10px;
+    }
+
+    label { font-weight: 900; }
+    select {
+      border: 3px solid #d7e3ff;
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-weight: 900;
+      color: var(--ink);
+      background: white;
+      outline: none;
+    }
+
+    .game-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(18px, 3.3vw, 34px);
+      min-height: 530px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -80px -100px auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 999px;
+      background: rgba(139,92,246,.10);
+      pointer-events: none;
+    }
+
+    .prompt-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mode-name {
+      font-size: 18px;
+      color: var(--purple);
+      font-weight: 950;
+      margin-bottom: 6px;
+    }
+
+    .question-text {
+      font-size: clamp(24px, 4vw, 46px);
+      line-height: 1.08;
+      margin: 0;
+      letter-spacing: -0.03em;
+    }
+
+    .small-btn {
+      border-radius: 18px;
+      background: var(--ink);
+      color: white;
+      padding: 13px 18px;
+      font-weight: 950;
+      box-shadow: 0 10px 20px rgba(37,50,75,.18);
+    }
+
+    .small-btn.blue { background: var(--blue); }
+    .small-btn.green { background: var(--green); }
+    .small-btn.red { background: var(--red); }
+    .small-btn.orange { background: var(--orange); }
+    .small-btn.light { background: #edf2ff; color: var(--ink); box-shadow: none; }
+    .small-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+    .center-stage {
+      display: grid;
+      place-items: center;
+      min-height: 240px;
+      margin: 16px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .visual-wrap {
+      display: inline-grid;
+      place-items: center;
+      width: 100%;
+    }
+
+    .big-photo {
+      display: none;
+      max-width: min(420px, 78vw);
+      max-height: 245px;
+      object-fit: contain;
+      border-radius: 26px;
+      background: white;
+      box-shadow: 0 14px 28px rgba(25,40,80,.14);
+    }
+
+    .choice-photo {
+      display: none;
+      width: 100%;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 16px;
+      background: #f8fafc;
+    }
+
+    .photo-placeholder {
+      display: grid;
+      place-items: center;
+      width: min(420px, 78vw);
+      min-height: 170px;
+      border: 4px dashed #c7d2fe;
+      border-radius: 26px;
+      background: #f8fafc;
+      color: #475569;
+      padding: 18px;
+      font-size: clamp(18px, 3vw, 28px);
+      font-weight: 1000;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .visual-wrap.choice .photo-placeholder {
+      width: 100%;
+      min-height: 92px;
+      border-radius: 16px;
+      padding: 8px;
+      font-size: 13px;
+    }
+
+    .big-emoji {
+      font-size: clamp(96px, 20vw, 190px);
+      line-height: 1;
+      filter: drop-shadow(0 14px 10px rgba(25,40,80,.12));
+      animation: floaty 2.2s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-9px) rotate(1deg); }
+    }
+
+    .big-word {
+      font-size: clamp(54px, 13vw, 140px);
+      line-height: 1;
+      font-weight: 1000;
+      letter-spacing: -0.06em;
+      text-align: center;
+      color: #15213a;
+      text-shadow: 0 8px 0 rgba(59,130,246,.12);
+    }
+
+    .category-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: var(--muted);
+      padding: 7px 12px;
+      font-weight: 900;
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .answer-btn {
+      min-height: 82px;
+      border-radius: 22px;
+      background: white;
+      color: var(--ink);
+      font-weight: 1000;
+      font-size: clamp(20px, 3vw, 34px);
+      padding: 14px;
+      box-shadow: 0 8px 22px rgba(25,40,80,.11);
+      border: 4px solid #edf2ff;
+    }
+
+    .answer-btn.correct, .picture-btn.correct { border-color: var(--green); background: #ecfdf3; }
+    .answer-btn.wrong, .picture-btn.wrong { border-color: var(--red); background: #fff1f2; }
+
+    .picture-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 13px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .picture-btn {
+      min-height: 142px;
+      border-radius: 24px;
+      background: white;
+      box-shadow: 0 8px 22px rgba(25,40,80,.11);
+      border: 4px solid #edf2ff;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+    }
+
+    .picture-btn .emoji { font-size: clamp(48px, 8vw, 84px); }
+    .picture-btn .caption {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 900;
+      margin-top: 5px;
+    }
+
+    .feedback {
+      margin: 18px 0 0;
+      min-height: 52px;
+      border-radius: 22px;
+      padding: 14px 16px;
+      font-size: 20px;
+      font-weight: 950;
+      background: #f8fafc;
+      position: relative;
+      z-index: 1;
+    }
+
+    .feedback.good { background: #ecfdf3; color: #166534; }
+    .feedback.bad { background: #fff1f2; color: #991b1b; }
+    .feedback.info { background: #eff6ff; color: #1e40af; }
+
+    .speech-controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .auto-note {
+      border-radius: 999px;
+      background: #eef6ff;
+      color: #1e40af;
+      padding: 10px 13px;
+      font-size: 14px;
+      font-weight: 950;
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .help {
+      margin-top: 16px;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    body.playing header {
+      margin-bottom: 6px;
+    }
+
+    body.playing .toolbar,
+    body.playing .help,
+    body.playing .subtitle {
+      display: none;
+    }
+
+    body.playing .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      font-size: 25px;
+    }
+
+    body.playing h1 {
+      font-size: clamp(20px, 3vw, 30px);
+    }
+
+    body.playing .stats {
+      gap: 6px;
+    }
+
+    body.playing .pill,
+    body.playing select,
+    body.playing .small-btn {
+      padding: 8px 11px;
+      border-radius: 14px;
+      font-size: 14px;
+    }
+
+    body.playing .filters {
+      margin-bottom: 6px;
+      padding: 7px;
+      gap: 7px;
+    }
+
+    body.playing .game-card {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      border-radius: 22px;
+    }
+
+    body.playing .prompt-top {
+      align-items: center;
+    }
+
+    body.playing .mode-name {
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    body.playing .question-text {
+      font-size: clamp(20px, 3.2vw, 36px);
+    }
+
+    body.playing .center-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      margin: 4px 0;
+    }
+
+    body.playing .big-photo {
+      max-height: 22vh;
+      max-width: min(360px, 78vw);
+    }
+
+    body.playing .choice-photo {
+      height: 62px;
+    }
+
+    body.playing .visual-wrap.choice .photo-placeholder {
+      min-height: 62px;
+      font-size: 11px;
+    }
+
+    body.playing .photo-placeholder {
+      min-height: 120px;
+      font-size: clamp(15px, 2.5vw, 22px);
+    }
+
+    body.playing .big-emoji {
+      font-size: clamp(70px, 18vh, 145px);
+    }
+
+    body.playing .big-word {
+      font-size: clamp(44px, 14vh, 112px);
+    }
+
+    body.playing .category-tag {
+      margin-top: 5px;
+      padding: 5px 10px;
+      font-size: 13px;
+    }
+
+    body.playing .answers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    body.playing .answer-btn {
+      min-height: 58px;
+      border-radius: 17px;
+      padding: 8px;
+      font-size: clamp(18px, 3vw, 28px);
+    }
+
+    body.playing .picture-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    body.playing .picture-btn {
+      min-height: 92px;
+      border-radius: 18px;
+      padding: 6px;
+    }
+
+    body.playing .picture-btn .emoji {
+      font-size: clamp(36px, 8vh, 68px);
+    }
+
+    body.playing .feedback {
+      margin-top: 7px;
+      min-height: 42px;
+      padding: 9px 11px;
+      border-radius: 16px;
+      font-size: 15px;
+    }
+
+    body.playing .footer-actions {
+      margin-top: 7px;
+      gap: 7px;
+    }
+
+    dialog {
+      width: min(720px, calc(100% - 26px));
+      border: 0;
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 0;
+    }
+
+    dialog::backdrop { background: rgba(15,23,42,.45); }
+    .dialog-inner { padding: 24px; }
+    textarea {
+      width: 100%;
+      min-height: 190px;
+      border: 3px solid #d7e3ff;
+      border-radius: 18px;
+      padding: 12px;
+      font: 800 14px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (max-width: 720px) {
+      .home-mode-grid { grid-template-columns: 1fr; }
+      .home-mode-card { min-height: 116px; }
+      .answers, .picture-grid { grid-template-columns: 1fr; }
+      .picture-btn { min-height: 108px; }
+      .picture-btn .caption { display: none; }
+      .game-card { min-height: auto; }
+
+      body.playing .wrap { width: min(100% - 12px, 1050px); }
+      body.playing header { display: none; }
+      body.playing .filters { justify-content: center; }
+      body.playing label[for="categorySelect"],
+      body.playing #showListBtn { display: none; }
+      body.playing select { max-width: 155px; }
+      body.playing .answers,
+      body.playing .picture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      body.playing .picture-btn { min-height: 76px; }
+      body.playing .choice-photo { height: 52px; }
+      body.playing .visual-wrap.choice .photo-placeholder { min-height: 52px; }
+      body.playing .answer-btn { min-height: 52px; }
+      body.playing .auto-note { display: none; }
+    }
+
+    @media (max-height: 650px) {
+      body.playing header { display: none; }
+      body.playing .filters { margin-bottom: 5px; }
+      body.playing .big-emoji { font-size: clamp(56px, 16vh, 115px); }
+      body.playing .big-word { font-size: clamp(36px, 13vh, 92px); }
+      body.playing .picture-btn { min-height: 70px; }
+      body.playing .choice-photo { height: 48px; }
+      body.playing .visual-wrap.choice .photo-placeholder { min-height: 48px; }
+      body.playing .answer-btn { min-height: 48px; }
+      body.playing .feedback { font-size: 14px; min-height: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="home-screen" id="homeScreen">
+    <div class="home-card">
+      <div class="logo home-logo">🌟</div>
+      <h1>Kids English Trainer</h1>
+      <p class="subtitle">Choose a practice mode. The game will open on a new page.</p>
+      <div class="home-mode-grid" aria-label="Choose question mode">
+        <button class="home-mode-card" data-mode="speak">
+          <strong>🎤 Read & Speak</strong>
+          <span>Show a word. Your child says it aloud and the program checks it.</span>
+        </button>
+        <button class="home-mode-card" data-mode="pictureToWord">
+          <strong>🖼️ Picture → Word</strong>
+          <span>Show a picture. Choose the correct English word.</span>
+        </button>
+        <button class="home-mode-card" data-mode="wordToPicture">
+          <strong>🔤 Word → Picture</strong>
+          <span>Show a word. Choose the correct picture.</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap game-screen" id="gameScreen">
+    <header>
+      <div class="title">
+        <div class="logo">🌟</div>
+        <div>
+          <h1>Kids English Trainer</h1>
+          <p class="subtitle">Cambridge Pre A1 Starters-style word practice</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="pill">✅ Correct: <span id="correctCount">0</span></div>
+        <div class="pill">🎯 Total: <span id="totalCount">0</span></div>
+        <button class="pill mode-btn-like" id="resetScore" style="cursor:pointer;border:0;">Reset score</button>
+      </div>
+    </header>
+
+    <nav class="toolbar" aria-label="Question mode">
+      <button class="mode-btn active" data-mode="speak">🎤 1. Read & Speak <span>Show a word. Your child says it aloud.</span></button>
+      <button class="mode-btn" data-mode="pictureToWord">🖼️ 2. Picture → Word <span>Show a picture. Choose the correct word.</span></button>
+      <button class="mode-btn" data-mode="wordToPicture">🔤 3. Word → Picture <span>Show a word. Choose the correct picture.</span></button>
+    </nav>
+
+    <section class="filters">
+      <button class="small-btn light" id="backHomeBtn">← Menu</button>
+      <label for="categorySelect">Category:</label>
+      <select id="categorySelect"></select>
+      <button class="small-btn light" id="showListBtn">Word list</button>
+      <button class="small-btn light" id="soundTestBtn">🔔 Test sound</button>
+      <button class="small-btn light" id="shuffleBtn">New question</button>
+    </section>
+
+    <main class="game-card" aria-live="polite">
+      <div class="prompt-top">
+        <div>
+          <div class="mode-name" id="modeName">Read & Speak</div>
+          <h2 class="question-text" id="questionText">Say this word:</h2>
+        </div>
+        <button class="small-btn blue" id="listenBtn">🔊 Listen</button>
+      </div>
+
+      <div class="center-stage" id="stage"></div>
+      <div id="answerArea"></div>
+      <div class="feedback info" id="feedback">Choose a mode and start practicing!</div>
+
+      <div class="footer-actions">
+        <div class="speech-controls" id="speechControls">
+          <button class="small-btn green" id="micBtn">🎤 Say the word</button>
+          <button class="small-btn light" id="hearAgainBtn">🔊 Hear again</button>
+          <span class="auto-note">Auto pronunciation check</span>
+        </div>
+        <button class="small-btn orange" id="nextBtn">Next ➜</button>
+      </div>
+    </main>
+
+    <p class="help">
+      Tip: pronunciation checking is automatic and uses your browser speech recognition. It works best in Chrome/Edge and needs microphone permission. It is helpful for practice, but it is not a perfect pronunciation exam; background noise and browser support can affect results.
+    </p>
+  </div>
+
+  <dialog id="wordDialog">
+    <div class="dialog-inner">
+      <h2>Word list in this file</h2>
+      <p>This version searches online for educational pictures automatically. No upload is needed.</p>
+      <textarea id="wordListText" readonly></textarea>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+        <button class="small-btn" id="closeDialogBtn">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // A practical starter set from Cambridge Pre A1 Starters-style vocabulary.
+    // Online pictures: the game searches ARASAAC educational pictograms first.
+    // No uploading or photo preparation is needed. Internet access is required.
+    // If you want to force a special online image URL for one word, add image:'https://...jpg' to that word.
+    // Add more words by copying a line and changing word / category / aliases.
+    const WORDS = [
+      // animals
+      {word:'bird', emoji:'🐦', category:'Animals'},
+      {word:'cat', emoji:'🐱', category:'Animals'},
+      {word:'chicken', emoji:'🐔', category:'Animals'},
+      {word:'cow', emoji:'🐄', category:'Animals'},
+      {word:'crocodile', emoji:'🐊', category:'Animals'},
+      {word:'dog', emoji:'🐶', category:'Animals'},
+      {word:'duck', emoji:'🦆', category:'Animals'},
+      {word:'elephant', emoji:'🐘', category:'Animals'},
+      {word:'fish', emoji:'🐟', category:'Animals'},
+      {word:'frog', emoji:'🐸', category:'Animals'},
+      {word:'giraffe', emoji:'🦒', category:'Animals'},
+      {word:'goat', emoji:'🐐', category:'Animals'},
+      {word:'hippo', emoji:'🦛', category:'Animals', aliases:['hippopotamus']},
+      {word:'horse', emoji:'🐴', category:'Animals'},
+      {word:'lizard', emoji:'🦎', category:'Animals'},
+      {word:'monkey', emoji:'🐵', category:'Animals'},
+      {word:'mouse', emoji:'🐭', category:'Animals', aliases:['mice']},
+      {word:'sheep', emoji:'🐑', category:'Animals'},
+      {word:'snake', emoji:'🐍', category:'Animals'},
+      {word:'spider', emoji:'🕷️', category:'Animals'},
+      {word:'tiger', emoji:'🐯', category:'Animals'},
+      {word:'zoo', emoji:'🦁', category:'Animals'},
+
+      // food and drink
+      {word:'apple', emoji:'🍎', category:'Food'},
+      {word:'banana', emoji:'🍌', category:'Food'},
+      {word:'bread', emoji:'🍞', category:'Food'},
+      {word:'burger', emoji:'🍔', category:'Food', aliases:['hamburger']},
+      {word:'cake', emoji:'🍰', category:'Food'},
+      {word:'carrot', emoji:'🥕', category:'Food'},
+      {word:'chocolate', emoji:'🍫', category:'Food'},
+      {word:'coconut', emoji:'🥥', category:'Food'},
+      {word:'egg', emoji:'🥚', category:'Food'},
+      {word:'fries', emoji:'🍟', category:'Food', aliases:['chips']},
+      {word:'grapes', emoji:'🍇', category:'Food', aliases:['grape']},
+      {word:'ice cream', emoji:'🍦', category:'Food'},
+      {word:'juice', emoji:'🧃', category:'Food'},
+      {word:'lemon', emoji:'🍋', category:'Food'},
+      {word:'lime', emoji:'🍋‍🟩', category:'Food'},
+      {word:'mango', emoji:'🥭', category:'Food'},
+      {word:'meat', emoji:'🥩', category:'Food'},
+      {word:'milk', emoji:'🥛', category:'Food'},
+      {word:'onion', emoji:'🧅', category:'Food'},
+      {word:'orange', emoji:'🍊', category:'Food'},
+      {word:'pear', emoji:'🍐', category:'Food'},
+      {word:'pineapple', emoji:'🍍', category:'Food'},
+      {word:'potato', emoji:'🥔', category:'Food'},
+      {word:'rice', emoji:'🍚', category:'Food'},
+      {word:'sausage', emoji:'🌭', category:'Food'},
+      {word:'tomato', emoji:'🍅', category:'Food'},
+      {word:'water', emoji:'💧', category:'Food'},
+      {word:'watermelon', emoji:'🍉', category:'Food'},
+
+      // body and people
+      {word:'baby', emoji:'👶', category:'People & Body'},
+      {word:'boy', emoji:'👦', category:'People & Body'},
+      {word:'girl', emoji:'👧', category:'People & Body'},
+      {word:'children', emoji:'🧒', category:'People & Body', aliases:['child', 'kid', 'kids']},
+      {word:'family', emoji:'👨‍👩‍👧‍👦', category:'People & Body'},
+      {word:'father', emoji:'👨', category:'People & Body', aliases:['dad', 'daddy']},
+      {word:'mother', emoji:'👩', category:'People & Body', aliases:['mum', 'mummy', 'mom', 'mommy']},
+      {word:'brother', emoji:'👦', category:'People & Body'},
+      {word:'sister', emoji:'👧', category:'People & Body'},
+      {word:'grandfather', emoji:'👴', category:'People & Body', aliases:['grandpa']},
+      {word:'grandmother', emoji:'👵', category:'People & Body', aliases:['grandma']},
+      {word:'teacher', emoji:'🧑‍🏫', category:'People & Body'},
+      {word:'ear', emoji:'👂', category:'People & Body'},
+      {word:'eye', emoji:'👁️', category:'People & Body'},
+      {word:'face', emoji:'😀', category:'People & Body'},
+      {word:'foot', emoji:'🦶', category:'People & Body', aliases:['feet']},
+      {word:'hair', emoji:'💇', category:'People & Body'},
+      {word:'hand', emoji:'✋', category:'People & Body'},
+      {word:'head', emoji:'🙂', category:'People & Body'},
+      {word:'leg', emoji:'🦵', category:'People & Body'},
+      {word:'mouth', emoji:'👄', category:'People & Body'},
+      {word:'nose', emoji:'👃', category:'People & Body'},
+      {word:'smile', emoji:'😊', category:'People & Body'},
+
+      // clothes
+      {word:'dress', emoji:'👗', category:'Clothes'},
+      {word:'glasses', emoji:'👓', category:'Clothes'},
+      {word:'handbag', emoji:'👜', category:'Clothes'},
+      {word:'hat', emoji:'🎩', category:'Clothes'},
+      {word:'jacket', emoji:'🧥', category:'Clothes'},
+      {word:'jeans', emoji:'👖', category:'Clothes'},
+      {word:'shirt', emoji:'👔', category:'Clothes'},
+      {word:'shoe', emoji:'👟', category:'Clothes'},
+      {word:'skirt', emoji:'🥻', category:'Clothes'},
+      {word:'sock', emoji:'🧦', category:'Clothes'},
+      {word:'trousers', emoji:'👖', category:'Clothes', aliases:['pants']},
+      {word:'T-shirt', emoji:'👕', category:'Clothes', aliases:['t shirt', 'tee shirt']},
+
+      // school and objects
+      {word:'bag', emoji:'🎒', category:'School & Objects'},
+      {word:'ball', emoji:'⚽', category:'School & Objects'},
+      {word:'balloon', emoji:'🎈', category:'School & Objects'},
+      {word:'bike', emoji:'🚲', category:'School & Objects', aliases:['bicycle']},
+      {word:'board', emoji:'⬜', category:'School & Objects'},
+      {word:'book', emoji:'📘', category:'School & Objects'},
+      {word:'box', emoji:'📦', category:'School & Objects'},
+      {word:'camera', emoji:'📷', category:'School & Objects'},
+      {word:'clock', emoji:'🕘', category:'School & Objects'},
+      {word:'computer', emoji:'💻', category:'School & Objects'},
+      {word:'desk', emoji:'🪑', category:'School & Objects'},
+      {word:'doll', emoji:'🪆', category:'School & Objects'},
+      {word:'eraser', emoji:'🧽', category:'School & Objects', aliases:['rubber']},
+      {word:'game', emoji:'🎲', category:'School & Objects'},
+      {word:'guitar', emoji:'🎸', category:'School & Objects'},
+      {word:'keyboard', emoji:'⌨️', category:'School & Objects'},
+      {word:'kite', emoji:'🪁', category:'School & Objects'},
+      {word:'letter', emoji:'✉️', category:'School & Objects'},
+      {word:'mirror', emoji:'🪞', category:'School & Objects'},
+      {word:'music', emoji:'🎵', category:'School & Objects'},
+      {word:'paint', emoji:'🎨', category:'School & Objects', aliases:['painting']},
+      {word:'pen', emoji:'🖊️', category:'School & Objects'},
+      {word:'pencil', emoji:'✏️', category:'School & Objects'},
+      {word:'phone', emoji:'📱', category:'School & Objects'},
+      {word:'photo', emoji:'🖼️', category:'School & Objects', aliases:['picture']},
+      {word:'piano', emoji:'🎹', category:'School & Objects'},
+      {word:'radio', emoji:'📻', category:'School & Objects'},
+      {word:'robot', emoji:'🤖', category:'School & Objects'},
+      {word:'ruler', emoji:'📏', category:'School & Objects'},
+      {word:'story', emoji:'📖', category:'School & Objects'},
+      {word:'television', emoji:'📺', category:'School & Objects', aliases:['TV']},
+      {word:'toy', emoji:'🧸', category:'School & Objects'},
+      {word:'watch', emoji:'⌚', category:'School & Objects'},
+      {word:'word', emoji:'🔤', category:'School & Objects'},
+
+      // home and places
+      {word:'bath', emoji:'🛁', category:'Home & Places'},
+      {word:'bathroom', emoji:'🚿', category:'Home & Places'},
+      {word:'beach', emoji:'🏖️', category:'Home & Places'},
+      {word:'bed', emoji:'🛏️', category:'Home & Places'},
+      {word:'bedroom', emoji:'🛏️', category:'Home & Places'},
+      {word:'bookcase', emoji:'📚', category:'Home & Places'},
+      {word:'classroom', emoji:'🏫', category:'Home & Places'},
+      {word:'door', emoji:'🚪', category:'Home & Places'},
+      {word:'floor', emoji:'◻️', category:'Home & Places'},
+      {word:'garden', emoji:'🌷', category:'Home & Places'},
+      {word:'home', emoji:'🏠', category:'Home & Places', aliases:['house']},
+      {word:'kitchen', emoji:'🍳', category:'Home & Places'},
+      {word:'lamp', emoji:'💡', category:'Home & Places'},
+      {word:'living room', emoji:'🛋️', category:'Home & Places'},
+      {word:'park', emoji:'🌳', category:'Home & Places'},
+      {word:'playground', emoji:'🛝', category:'Home & Places'},
+      {word:'school', emoji:'🏫', category:'Home & Places'},
+      {word:'sea', emoji:'🌊', category:'Home & Places'},
+      {word:'shop', emoji:'🏪', category:'Home & Places', aliases:['store']},
+      {word:'sofa', emoji:'🛋️', category:'Home & Places'},
+      {word:'street', emoji:'🛣️', category:'Home & Places'},
+      {word:'table', emoji:'🪑', category:'Home & Places'},
+      {word:'wall', emoji:'🧱', category:'Home & Places'},
+      {word:'window', emoji:'🪟', category:'Home & Places'},
+
+      // transport
+      {word:'boat', emoji:'⛵', category:'Transport'},
+      {word:'bus', emoji:'🚌', category:'Transport'},
+      {word:'car', emoji:'🚗', category:'Transport'},
+      {word:'helicopter', emoji:'🚁', category:'Transport'},
+      {word:'lorry', emoji:'🚚', category:'Transport', aliases:['truck']},
+      {word:'motorbike', emoji:'🏍️', category:'Transport'},
+      {word:'plane', emoji:'✈️', category:'Transport'},
+      {word:'train', emoji:'🚆', category:'Transport'},
+
+      // nature
+      {word:'flower', emoji:'🌸', category:'Nature'},
+      {word:'sand', emoji:'🏝️', category:'Nature'},
+      {word:'shell', emoji:'🐚', category:'Nature'},
+      {word:'sun', emoji:'☀️', category:'Nature'},
+      {word:'tree', emoji:'🌳', category:'Nature'},
+      {word:'wind', emoji:'💨', category:'Nature'},
+
+      // colours and adjectives
+      {word:'black', emoji:'⚫', category:'Colours & Adjectives'},
+      {word:'blue', emoji:'🔵', category:'Colours & Adjectives'},
+      {word:'brown', emoji:'🟤', category:'Colours & Adjectives'},
+      {word:'green', emoji:'🟢', category:'Colours & Adjectives'},
+      {word:'grey', emoji:'⚪', category:'Colours & Adjectives', aliases:['gray']},
+      {word:'orange', emoji:'🟠', category:'Colours & Adjectives'},
+      {word:'pink', emoji:'🩷', category:'Colours & Adjectives'},
+      {word:'purple', emoji:'🟣', category:'Colours & Adjectives'},
+      {word:'red', emoji:'🔴', category:'Colours & Adjectives'},
+      {word:'white', emoji:'⚪', category:'Colours & Adjectives'},
+      {word:'yellow', emoji:'🟡', category:'Colours & Adjectives'},
+      {word:'big', emoji:'🐘', category:'Colours & Adjectives'},
+      {word:'small', emoji:'🐭', category:'Colours & Adjectives'},
+      {word:'happy', emoji:'😀', category:'Colours & Adjectives'},
+      {word:'sad', emoji:'😢', category:'Colours & Adjectives'},
+      {word:'clean', emoji:'✨', category:'Colours & Adjectives'},
+      {word:'dirty', emoji:'🟫', category:'Colours & Adjectives'},
+      {word:'old', emoji:'👴', category:'Colours & Adjectives'},
+      {word:'young', emoji:'👶', category:'Colours & Adjectives'},
+      {word:'open', emoji:'📖', category:'Colours & Adjectives'},
+      {word:'closed', emoji:'📕', category:'Colours & Adjectives'},
+
+      // actions and sports
+      {word:'badminton', emoji:'🏸', category:'Actions & Sports'},
+      {word:'baseball', emoji:'⚾', category:'Actions & Sports'},
+      {word:'basketball', emoji:'🏀', category:'Actions & Sports'},
+      {word:'draw', emoji:'✏️', category:'Actions & Sports'},
+      {word:'football', emoji:'⚽', category:'Actions & Sports', aliases:['soccer']},
+      {word:'hockey', emoji:'🏑', category:'Actions & Sports'},
+      {word:'jump', emoji:'🦘', category:'Actions & Sports'},
+      {word:'read', emoji:'📖', category:'Actions & Sports'},
+      {word:'run', emoji:'🏃', category:'Actions & Sports'},
+      {word:'sing', emoji:'🎤', category:'Actions & Sports'},
+      {word:'sit', emoji:'🪑', category:'Actions & Sports'},
+      {word:'sleep', emoji:'😴', category:'Actions & Sports'},
+      {word:'swim', emoji:'🏊', category:'Actions & Sports'},
+      {word:'table tennis', emoji:'🏓', category:'Actions & Sports'},
+      {word:'tennis', emoji:'🎾', category:'Actions & Sports'},
+      {word:'walk', emoji:'🚶', category:'Actions & Sports'},
+      {word:'write', emoji:'✍️', category:'Actions & Sports'}
+    ];
+
+    const state = {
+      mode: 'speak',
+      category: 'All',
+      current: null,
+      options: [],
+      answered: false,
+      speechAttempts: 0,
+      usedPhotoUrls: new Set(),
+      correct: Number(localStorage.getItem('ket_correct') || 0),
+      total: Number(localStorage.getItem('ket_total') || 0)
+    };
+
+    const els = {
+      correctCount: document.getElementById('correctCount'),
+      totalCount: document.getElementById('totalCount'),
+      homeScreen: document.getElementById('homeScreen'),
+      gameScreen: document.getElementById('gameScreen'),
+      modeButtons: [...document.querySelectorAll('.mode-btn')],
+      homeModeButtons: [...document.querySelectorAll('.home-mode-card')],
+      categorySelect: document.getElementById('categorySelect'),
+      modeName: document.getElementById('modeName'),
+      questionText: document.getElementById('questionText'),
+      stage: document.getElementById('stage'),
+      answerArea: document.getElementById('answerArea'),
+      feedback: document.getElementById('feedback'),
+      listenBtn: document.getElementById('listenBtn'),
+      micBtn: document.getElementById('micBtn'),
+      hearAgainBtn: document.getElementById('hearAgainBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      resetScore: document.getElementById('resetScore'),
+      backHomeBtn: document.getElementById('backHomeBtn'),
+      speechControls: document.getElementById('speechControls'),
+      shuffleBtn: document.getElementById('shuffleBtn'),
+      soundTestBtn: document.getElementById('soundTestBtn'),
+      showListBtn: document.getElementById('showListBtn'),
+      wordDialog: document.getElementById('wordDialog'),
+      wordListText: document.getElementById('wordListText'),
+      closeDialogBtn: document.getElementById('closeDialogBtn')
+    };
+
+    const modeInfo = {
+      speak: {name: 'Read & Speak', question: 'Say this word:'},
+      pictureToWord: {name: 'Picture → Word', question: 'What is this?'},
+      wordToPicture: {name: 'Word → Picture', question: 'Choose the picture:'}
+    };
+
+    function normalize(text) {
+      return String(text || '')
+        .toLowerCase()
+        .replace(/t-shirt/g, 't shirt')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function getAcceptedWords(item) {
+      return [item.word, ...(item.aliases || [])].map(normalize).filter(Boolean);
+    }
+
+    function slugifyWord(word) {
+      return String(word || '')
+        .toLowerCase()
+        .replace(/&/g, 'and')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    function visualHtml(item, size = 'big') {
+      const photoClass = size === 'choice' ? 'choice-photo' : 'big-photo';
+      const directImage = item.image && /^https?:\/\//i.test(item.image) ? item.image : '';
+      const placeholderText = size === 'choice'
+        ? 'Finding picture...'
+        : 'Finding online picture...<br><small>' + escapeHtml(item.word) + '</small>';
+      const srcAttr = directImage ? ` src="${escapeAttr(directImage)}"` : '';
+      return `
+        <span class="visual-wrap ${size}">
+          <span class="photo-placeholder">${placeholderText}</span>
+          <img class="${photoClass}"${srcAttr} data-online-photo="yes" data-word="${escapeAttr(item.word)}" data-category="${escapeAttr(item.category)}" alt="${escapeAttr(item.word)}" onload="photoLoaded(this)" onerror="tryNextPhoto(this)">
+        </span>`;
+    }
+
+    function photoLoaded(img) {
+      if (img.currentSrc || img.src) state.usedPhotoUrls.add(img.currentSrc || img.src);
+      img.style.display = 'block';
+      const fallback = img.previousElementSibling;
+      if (fallback) fallback.style.display = 'none';
+    }
+
+    function onlineCacheKey(word, category) {
+      return 'ket_online_photo_' + slugifyWord((word || '') + '-' + (category || ''));
+    }
+
+    function tryNextPhoto(img) {
+      // If one online image fails, try another result instead of falling back to emoji.
+      const failed = JSON.parse(img.dataset.failedUrls || '[]');
+      if (img.currentSrc || img.src) failed.push(img.currentSrc || img.src);
+      img.dataset.failedUrls = JSON.stringify([...new Set(failed)]);
+      img.dataset.loading = 'no';
+      img.removeAttribute('src');
+      loadOnlinePhoto(img);
+    }
+
+    function showPhotoMissing(img) {
+      const placeholder = img.previousElementSibling;
+      if (!placeholder) return;
+      const word = img.dataset.word || 'this word';
+      placeholder.innerHTML = img.closest('.choice')
+        ? 'No picture'
+        : 'Online picture not found:<br><small>' + escapeHtml(word) + '</small>';
+      placeholder.style.display = 'grid';
+      img.style.display = 'none';
+    }
+
+    async function loadOnlinePhoto(img) {
+      if (img.dataset.loading === 'yes' || !img.isConnected) return;
+      img.dataset.loading = 'yes';
+      const placeholder = img.previousElementSibling;
+      if (placeholder) {
+        placeholder.style.display = 'grid';
+        placeholder.innerHTML = img.closest('.choice') ? 'Finding picture...' : 'Finding online picture...';
+      }
+
+      try {
+        const urls = await findOnlinePhotoUrls(img.dataset.word, img.dataset.category);
+        if (!img.isConnected) return;
+        const failed = new Set(JSON.parse(img.dataset.failedUrls || '[]'));
+        const chosen = urls.find(url => url && !failed.has(url) && !state.usedPhotoUrls.has(url));
+        img.dataset.loading = 'no';
+        if (chosen) {
+          state.usedPhotoUrls.add(chosen);
+          img.src = chosen;
+        } else {
+          showPhotoMissing(img);
+        }
+      } catch (err) {
+        img.dataset.loading = 'no';
+        showPhotoMissing(img);
+      }
+    }
+
+    function loadOnlinePhotos(root = document) {
+      root.querySelectorAll('img[data-online-photo="yes"]').forEach(img => {
+        if (!img.getAttribute('src')) loadOnlinePhoto(img);
+      });
+    }
+
+    function searchPhrases(word, category) {
+      const w = String(word || '').replace(/T-shirt/i, 't shirt');
+      const cat = String(category || '');
+      const map = {
+        'Animals': ['animal', 'wildlife'],
+        'Food': ['food', 'fruit vegetable'],
+        'People & Body': ['child person body', 'person'],
+        'Clothes': ['clothing', 'clothes'],
+        'School & Objects': ['object', 'school object'],
+        'Home & Places': ['place room house', 'interior'],
+        'Transport': ['vehicle transport', 'vehicle'],
+        'Nature': ['nature', 'outdoor'],
+        'Colours & Adjectives': ['color', 'example'],
+        'Actions & Sports': ['sport action', 'person']
+      };
+      const hints = map[cat] || ['photo'];
+      return [
+        `${w} ${hints[0]}`,
+        `${w} ${hints[1] || 'photo'}`,
+        `${w} photo`,
+        w
+      ];
+    }
+
+    function uniqueUrls(urls) {
+      return [...new Set(urls.filter(Boolean).filter(url => !/\.svg(\?|$)/i.test(url)))];
+    }
+
+    async function findOnlinePhotoUrls(word, category) {
+      // Best no-preparation method: ARASAAC educational pictograms first.
+      // They are clearer for kids than random web photos. Wikimedia/Openverse are only backups.
+      const cacheKey = onlineCacheKey(word, category);
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) {
+        try { return JSON.parse(cached); } catch (_) { localStorage.removeItem(cacheKey); }
+      }
+
+      let urls = [];
+      const cleanWord = String(word || '').replace(/T-shirt/i, 't shirt');
+
+      // 1) Educational pictograms: most reliable for vocabulary practice.
+      urls = uniqueUrls([...urls, ...(await fetchArasaacPictograms(cleanWord))]);
+
+      // 2) If ARASAAC has no result, try broad online image sources as backup.
+      if (urls.length < 3) {
+        const searches = searchPhrases(word, category);
+        for (const search of searches) {
+          urls = uniqueUrls([...urls, ...(await fetchWikimediaPhotos(search))]);
+          if (urls.length >= 8) break;
+        }
+      }
+      if (urls.length < 3) {
+        const searches = searchPhrases(word, category);
+        for (const search of searches) {
+          urls = uniqueUrls([...urls, ...(await fetchOpenversePhotos(search))]);
+          if (urls.length >= 12) break;
+        }
+      }
+      urls = uniqueUrls(urls).slice(0, 16);
+      localStorage.setItem(cacheKey, JSON.stringify(urls));
+      return urls;
+    }
+
+    async function fetchArasaacPictograms(search) {
+      try {
+        const api = 'https://api.arasaac.org/api/pictograms/en/search/' + encodeURIComponent(search);
+        const res = await fetch(api);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data || [])
+          .filter(item => !item.sex && !item.violence)
+          .slice(0, 12)
+          .map(item => item && item._id ? `https://static.arasaac.org/pictograms/${item._id}/${item._id}_300.png` : '');
+      } catch (_) {
+        return [];
+      }
+    }
+
+    async function fetchWikimediaPhotos(search) {
+      try {
+        const api = 'https://commons.wikimedia.org/w/api.php?action=query'
+          + '&generator=search&gsrnamespace=6&gsrlimit=12'
+          + '&gsrsearch=' + encodeURIComponent(search)
+          + '&prop=imageinfo&iiprop=url|mime&iiurlwidth=640'
+          + '&format=json&origin=*';
+        const res = await fetch(api);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const pages = Object.values((data.query && data.query.pages) || {});
+        return pages.map(page => {
+          const info = page.imageinfo && page.imageinfo[0];
+          if (!info || !info.mime || !info.mime.startsWith('image/') || info.mime.includes('svg')) return '';
+          return info.thumburl || info.url || '';
+        });
+      } catch (_) {
+        return [];
+      }
+    }
+
+    async function fetchOpenversePhotos(search) {
+      try {
+        const api = 'https://api.openverse.org/v1/images/?page_size=12&mature=false&q=' + encodeURIComponent(search);
+        const res = await fetch(api);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data.results || []).map(item => item.thumbnail || item.url || '');
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function phraseContainsTerm(phrase, term) {
+      return (' ' + phrase + ' ').includes(' ' + term + ' ');
+    }
+
+    function levenshtein(a, b) {
+      a = normalize(a);
+      b = normalize(b);
+      const rows = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= b.length; j++) rows[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          rows[i][j] = Math.min(
+            rows[i - 1][j] + 1,
+            rows[i][j - 1] + 1,
+            rows[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+          );
+        }
+      }
+      return rows[a.length][b.length];
+    }
+
+    function similarity(a, b) {
+      a = normalize(a);
+      b = normalize(b);
+      if (!a || !b) return 0;
+      if (a === b) return 1;
+      const maxLen = Math.max(a.length, b.length);
+      return 1 - (levenshtein(a, b) / maxLen);
+    }
+
+    function bestSpeechMatch(item, alternatives) {
+      const accepted = getAcceptedWords(item);
+      let best = { score: 0, transcript: '', term: accepted[0] || item.word, confidence: 0 };
+
+      for (const alt of alternatives) {
+        const transcript = typeof alt === 'string' ? alt : alt.transcript;
+        const confidence = typeof alt === 'string' ? 0 : (alt.confidence || 0);
+        const said = normalize(transcript);
+        const saidWords = said.split(' ').filter(Boolean);
+
+        for (const term of accepted) {
+          const termWords = term.split(' ').filter(Boolean);
+          let score = similarity(said, term);
+
+          // If the browser hears a full sentence like "I say apple", accept the target word inside it.
+          if (phraseContainsTerm(said, term)) score = 1;
+
+          // Compare only the last N words too. This helps when the child says "it is a banana".
+          if (termWords.length && saidWords.length >= termWords.length) {
+            const tail = saidWords.slice(-termWords.length).join(' ');
+            score = Math.max(score, similarity(tail, term));
+          }
+
+          // Browser confidence is useful but not always available, so it only helps a little.
+          const confidenceBoost = Math.min(confidence, 1) * 0.04;
+          const finalScore = Math.min(1, score + confidenceBoost);
+          if (finalScore > best.score) best = { score: finalScore, transcript, term, confidence };
+        }
+      }
+      return best;
+    }
+
+    function filteredWords() {
+      return WORDS.filter(w => state.category === 'All' || w.category === state.category);
+    }
+
+    function sample(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function makeOptions(correctItem) {
+      const pool = WORDS.filter(w => w.word !== correctItem.word);
+      const sameCat = pool.filter(w => w.category === correctItem.category);
+      const firstChoices = shuffle(sameCat).slice(0, 3);
+      const more = shuffle(pool.filter(w => !firstChoices.includes(w))).slice(0, 3 - firstChoices.length);
+      return shuffle([correctItem, ...firstChoices, ...more]);
+    }
+
+    function updateScore() {
+      els.correctCount.textContent = state.correct;
+      els.totalCount.textContent = state.total;
+      localStorage.setItem('ket_correct', state.correct);
+      localStorage.setItem('ket_total', state.total);
+    }
+
+    function setFeedback(message, type = 'info') {
+      els.feedback.className = 'feedback ' + type;
+      els.feedback.innerHTML = message;
+    }
+
+    let audioCtx = null;
+    let audioUnlocked = false;
+
+    function getAudioContext() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return null;
+      if (!audioCtx) audioCtx = new AudioContext();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function unlockAudio() {
+      // Some browsers, especially mobile browsers, block sound until the first user tap.
+      const ctx = getAudioContext();
+      if (!ctx || audioUnlocked) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      gain.gain.value = 0.0001;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.02);
+      audioUnlocked = true;
+    }
+
+    function playSound(type) {
+      // Small built-in sounds using Web Audio API. No audio files needed.
+      const ctx = getAudioContext();
+      if (!ctx) {
+        setFeedback('This browser cannot play game sounds.', 'bad');
+        return;
+      }
+      const now = ctx.currentTime + 0.02;
+
+      function tone(freq, start, duration, volume = 0.32, wave = 'sine') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(0.0001, now + start);
+        gain.gain.exponentialRampToValueAtTime(volume, now + start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + start + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + duration + 0.04);
+      }
+
+      if (type === 'correct') {
+        // Louder happy rising chime
+        tone(523.25, 0.00, 0.14, 0.30); // C5
+        tone(659.25, 0.12, 0.14, 0.32); // E5
+        tone(783.99, 0.24, 0.25, 0.35); // G5
+      } else {
+        // Louder try-again sound
+        tone(220, 0.00, 0.18, 0.28, 'triangle');
+        tone(164.81, 0.17, 0.26, 0.30, 'triangle');
+      }
+    }
+
+    function chooseNewQuestion() {
+      const pool = filteredWords();
+      state.current = sample(pool.length ? pool : WORDS);
+      state.options = makeOptions(state.current);
+      state.answered = false;
+      state.speechAttempts = 0;
+      render();
+    }
+
+    function render() {
+      const info = modeInfo[state.mode];
+      els.modeName.textContent = info.name;
+      els.questionText.textContent = info.question;
+      els.stage.innerHTML = '';
+      els.answerArea.innerHTML = '';
+      state.usedPhotoUrls = new Set();
+      els.listenBtn.style.display = 'inline-block';
+      els.speechControls.style.display = state.mode === 'speak' ? 'flex' : 'none';
+
+      els.modeButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.mode === state.mode));
+      els.homeModeButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.mode === state.mode));
+
+      if (state.mode === 'speak') renderSpeak();
+      if (state.mode === 'pictureToWord') renderPictureToWord();
+      if (state.mode === 'wordToPicture') renderWordToPicture();
+      setTimeout(() => loadOnlinePhotos(els.gameScreen), 0);
+    }
+
+    function renderSpeak() {
+      els.stage.innerHTML = `
+        <div style="text-align:center">
+          <div class="big-word">${escapeHtml(state.current.word)}</div>
+          <div class="category-tag">${escapeHtml(state.current.category)}</div>
+        </div>`;
+      setFeedback('Press <b>Say the word</b>, then say: <b>' + escapeHtml(state.current.word) + '</b>. The program will auto-check pronunciation.', 'info');
+    }
+
+    function renderPictureToWord() {
+      els.stage.innerHTML = `
+        <div style="text-align:center">
+          ${visualHtml(state.current, 'big')}
+          <div class="category-tag">${escapeHtml(state.current.category)}</div>
+        </div>`;
+      const html = `<div class="answers">${state.options.map((opt, idx) =>
+        `<button class="answer-btn" data-word="${escapeAttr(opt.word)}">${idx + 1}. ${escapeHtml(opt.word)}</button>`
+      ).join('')}</div>`;
+      els.answerArea.innerHTML = html;
+      els.answerArea.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => checkChoice(btn.dataset.word, btn));
+      });
+      setFeedback('Look at the picture and choose the correct English word.', 'info');
+    }
+
+    function renderWordToPicture() {
+      els.stage.innerHTML = `
+        <div style="text-align:center">
+          <div class="big-word">${escapeHtml(state.current.word)}</div>
+          <div class="category-tag">${escapeHtml(state.current.category)}</div>
+        </div>`;
+      const html = `<div class="picture-grid">${state.options.map((opt) =>
+        `<button class="picture-btn" data-word="${escapeAttr(opt.word)}">
+          <div>${visualHtml(opt, 'choice')}<div class="caption">${escapeHtml(opt.word)}</div></div>
+        </button>`
+      ).join('')}</div>`;
+      els.answerArea.innerHTML = html;
+      els.answerArea.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => checkChoice(btn.dataset.word, btn));
+      });
+      setFeedback('Read the word and choose the matching picture.', 'info');
+    }
+
+    function checkChoice(chosenWord, button) {
+      if (state.answered) return;
+      state.answered = true;
+      const isCorrect = chosenWord === state.current.word;
+      state.total += 1;
+      if (isCorrect) {
+        state.correct += 1;
+        button.classList.add('correct');
+        playSound('correct');
+        celebrate();
+        setFeedback('🎉 Correct! <b>' + escapeHtml(state.current.word) + '</b>', 'good');
+      } else {
+        button.classList.add('wrong');
+        playSound('wrong');
+        const correctBtn = [...els.answerArea.querySelectorAll('button')]
+          .find(btn => btn.dataset.word === state.current.word);
+        if (correctBtn) correctBtn.classList.add('correct');
+        setFeedback('Good try! The answer is <b>' + escapeHtml(state.current.word) + '</b>.', 'bad');
+      }
+      updateScore();
+      speak(state.current.word);
+    }
+
+    function scoreLabel(score) {
+      return Math.round(score * 100) + '%';
+    }
+
+    function markSpeech(correct, match) {
+      if (state.answered) return;
+      state.answered = true;
+      state.total += 1;
+      const heard = match && match.transcript ? ' I heard: <b>' + escapeHtml(match.transcript) + '</b>.' : '';
+      const score = match ? ' Match: <b>' + scoreLabel(match.score) + '</b>.' : '';
+      if (correct) {
+        state.correct += 1;
+        playSound('correct');
+        celebrate();
+        setFeedback('🎉 Auto check: <b>Good pronunciation!</b>' + heard + score, 'good');
+      } else {
+        playSound('wrong');
+        setFeedback('Auto check: <b>Not yet.</b>' + heard + score + ' The word is <b>' + escapeHtml(state.current.word) + '</b>. Listen and try the next word.', 'bad');
+      }
+      updateScore();
+    }
+
+    function handleSpeechMatch(match) {
+      if (state.answered) return;
+      state.speechAttempts += 1;
+
+      const correctThreshold = state.current.word.length <= 3 ? 0.90 : 0.84;
+      const closeThreshold = state.current.word.length <= 3 ? 0.70 : 0.64;
+      const heard = match.transcript ? 'I heard: <b>' + escapeHtml(match.transcript) + '</b>. ' : '';
+      const score = 'Match: <b>' + scoreLabel(match.score) + '</b>. ';
+
+      if (match.score >= correctThreshold) {
+        markSpeech(true, match);
+        return;
+      }
+
+      if (state.speechAttempts < 3) {
+        const message = match.score >= closeThreshold
+          ? 'Almost! ' + heard + score + 'Try again slowly: <b>' + escapeHtml(state.current.word) + '</b>'
+          : 'Try again. ' + heard + score + 'Say: <b>' + escapeHtml(state.current.word) + '</b>';
+        setFeedback(message + ' <br><small>Attempt ' + state.speechAttempts + ' of 3. Not counted yet.</small>', match.score >= closeThreshold ? 'info' : 'bad');
+        return;
+      }
+
+      markSpeech(false, match);
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.78;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function startRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        setFeedback('Sorry, this browser has no speech recognition. Please use Chrome or Edge for automatic pronunciation checking.', 'bad');
+        return;
+      }
+      if (state.answered) {
+        setFeedback('Press <b>Next</b> for a new word.', 'info');
+        return;
+      }
+      const rec = new SpeechRecognition();
+      rec.lang = 'en-US';
+      rec.interimResults = false;
+      rec.maxAlternatives = 5;
+      els.micBtn.disabled = true;
+      els.micBtn.textContent = '🎧 Listening...';
+      setFeedback('Listening... say <b>' + escapeHtml(state.current.word) + '</b>', 'info');
+      rec.onresult = (event) => {
+        const alternatives = [...event.results[0]].map(r => ({
+          transcript: r.transcript,
+          confidence: r.confidence || 0
+        }));
+        const best = bestSpeechMatch(state.current, alternatives);
+        handleSpeechMatch(best);
+      };
+      rec.onerror = (event) => {
+        const message = event.error === 'no-speech'
+          ? 'I did not hear anything. Please press <b>Say the word</b> and try again.'
+          : 'Microphone problem: ' + escapeHtml(event.error) + '. Please check browser microphone permission.';
+        setFeedback(message, 'bad');
+      };
+      rec.onend = () => {
+        els.micBtn.disabled = false;
+        els.micBtn.textContent = '🎤 Say the word';
+      };
+      rec.start();
+    }
+
+    function celebrate() {
+      // Simple emoji confetti with no libraries.
+      const icons = ['⭐','🎉','🌈','👏','✨','💫'];
+      for (let i = 0; i < 18; i++) {
+        const s = document.createElement('span');
+        s.textContent = sample(icons);
+        s.style.position = 'fixed';
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.top = '-30px';
+        s.style.fontSize = (20 + Math.random() * 22) + 'px';
+        s.style.zIndex = 999;
+        s.style.pointerEvents = 'none';
+        s.style.transition = 'transform 1s ease-out, opacity 1s ease-out';
+        document.body.appendChild(s);
+        requestAnimationFrame(() => {
+          s.style.transform = `translateY(${80 + Math.random() * 65}vh) rotate(${Math.random() * 360}deg)`;
+          s.style.opacity = 0;
+        });
+        setTimeout(() => s.remove(), 1100);
+      }
+    }
+
+    function buildCategories() {
+      const cats = ['All', ...new Set(WORDS.map(w => w.category))].sort((a,b) => a === 'All' ? -1 : b === 'All' ? 1 : a.localeCompare(b));
+      els.categorySelect.innerHTML = cats.map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)} (${c === 'All' ? WORDS.length : WORDS.filter(w => w.category === c).length})</option>`).join('');
+    }
+
+    function showWordList() {
+      const lines = WORDS.map(w => `${w.category.padEnd(21)} | ${w.word.padEnd(14)} | online photo search${w.aliases ? ' | also: ' + w.aliases.join(', ') : ''}`);
+      els.wordListText.value = lines.join('\n');
+      els.wordDialog.showModal();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+    }
+    function escapeAttr(str) { return escapeHtml(str).replace(/'/g, '&#39;'); }
+    function cssEscape(str) {
+      if (window.CSS && CSS.escape) return CSS.escape(str);
+      return String(str).replace(/"/g, '\\"');
+    }
+
+    function openGameMode(mode) {
+      unlockAudio();
+      state.mode = mode;
+      document.body.classList.add('playing');
+      chooseNewQuestion();
+    }
+
+    function backToMenu() {
+      document.body.classList.remove('playing');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      setFeedback('Choose a mode and start practicing!', 'info');
+    }
+
+    els.modeButtons.forEach(btn => btn.addEventListener('click', () => openGameMode(btn.dataset.mode)));
+    els.homeModeButtons.forEach(btn => btn.addEventListener('click', () => openGameMode(btn.dataset.mode)));
+    els.backHomeBtn.addEventListener('click', backToMenu);
+    els.categorySelect.addEventListener('change', () => {
+      state.category = els.categorySelect.value;
+      chooseNewQuestion();
+    });
+    document.addEventListener('pointerdown', unlockAudio, { once: true });
+
+    els.listenBtn.addEventListener('click', () => { unlockAudio(); speak(state.current.word); });
+    els.hearAgainBtn.addEventListener('click', () => { unlockAudio(); speak(state.current.word); });
+    els.soundTestBtn.addEventListener('click', () => { unlockAudio(); playSound('correct'); });
+    els.micBtn.addEventListener('click', () => { unlockAudio(); startRecognition(); });
+    els.nextBtn.addEventListener('click', chooseNewQuestion);
+    els.shuffleBtn.addEventListener('click', chooseNewQuestion);
+    els.resetScore.addEventListener('click', () => {
+      state.correct = 0; state.total = 0; updateScore();
+      setFeedback('Score reset. Ready for a new question!', 'info');
+    });
+    els.showListBtn.addEventListener('click', showWordList);
+    els.closeDialogBtn.addEventListener('click', () => els.wordDialog.close());
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.body.classList.contains('playing')) return;
+      if (e.key === 'Enter') chooseNewQuestion();
+      if (['1','2','3','4'].includes(e.key) && state.mode !== 'speak') {
+        const btn = els.answerArea.querySelectorAll('button')[Number(e.key)-1];
+        if (btn) btn.click();
+      }
+      if (e.code === 'Space' && state.mode === 'speak') {
+        e.preventDefault();
+        startRecognition();
+      }
+    });
+
+    buildCategories();
+    updateScore();
+    chooseNewQuestion();
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
